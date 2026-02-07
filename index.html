@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Surprise 🤍</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+body{
+  background:pink;
+  overflow:hidden;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0;transform:scale(0.97)}
+  to{opacity:1;transform:scale(1)}
+}
+
+.page.active{
+  display:flex;
+}
+
+p{
+  color:#000;
+  font-size:1.05rem;
+  line-height:1.6;
+  white-space:pre-line;
+}
+
+button{
+  background:hotpink;
+  color:black;
+  border:none;
+  padding:12px 26px;
+  border-radius:30px;
+  font-size:1rem;
+  font-weight:bold;
+  margin-top:20px;
+  cursor:pointer;
+}
+
+.black-btn{
+  background:black;
+  color:white;
+}
+
+video{
+  width:90%;
+  max-width:420px;
+  border-radius:16px;
+  margin-top:15px;
+}
+
+.heart{
+  position:absolute;
+  font-size:22px;
+  animation:floatUp 6s linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-10vh);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+  <p>Hiee, Preethi Aka my beloved Prathanaaa🤍  
+Check this out for your birthday wish from me😎</p>
+  <button id="btnGo">Go!!!</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <p>Adiyeiii, Prathanaaa!!!  
+Iniya Pirandhanaal Vaazhthukal!!🤌🏻🤍  
+
+Final ah idha ready panniten😎  
+Enna ulla polaama?!!!</p>
+  <button id="btnYes">Yes🤍🥺</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <p id="type1"></p>
+  <button id="btnEdit" style="display:none;">Press for Edit😘</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="p4">
+  <p>Idhu dhaan naa Unaku panna video😎😘</p>
+  <video id="vid" controls playsinline>
+    <source src="https://drive.google.com/uc?export=download&id=1NMWgh6qiI_dEafE_TlvoNpfUTnIuxbWr" type="video/mp4">
+  </video>
+  <button id="btnFinal" style="display:none;">
+    Press to see the final message from me🤍
+  </button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="p5">
+  <p id="type2"></p>
+  <button id="btnSign" class="black-btn" style="display:none;">
+    Signing off🫡
+  </button>
+</div>
+
+<script>
+function showPage(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+}
+
+document.getElementById("btnGo").addEventListener("click",()=>showPage(2));
+document.getElementById("btnEdit").addEventListener("click",()=>showPage(4));
+document.getElementById("btnSign").addEventListener("click",()=>showPage(1));
+
+function heart(){
+  const h=document.createElement("div");
+  h.className="heart";
+  h.innerText="🤍";
+  h.style.left=Math.random()*100+"vw";
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),6000);
+}
+setInterval(heart,400);
+
+function typeText(el,text,done){
+  el.innerHTML="";
+  let i=0;
+  const t=setInterval(()=>{
+    el.innerHTML+=text.charAt(i);
+    i++;
+    if(i>=text.length){
+      clearInterval(t);
+      if(done)done();
+    }
+  },35);
+}
+
+/* PAGE 3 MESSAGE */
+const msg1=`Happiest Happiest Birthdayyy Thangameyyy🤌🏻🤍!!!
+Ennoda one of the blessings nee🥺🤍!!
+Will protect you till the end🤌🏻..
+Have a great year ahead and Maintain the pretty soul till the end😘..
+Adutha page la Ayya voda edit iruku..
+Adhayum apdiye paathutu po🥰!!!
+
+- Lovingly  
+Yours Neelan🤍`;
+
+/* FINAL MESSAGE — FULL */
+const msg2=`Enna Dii, Pudichirukaa?!!😎  
+Romba time aachu idhuku but munnadiye start pannadhaala seekiram mudinjiduchiii😂  
+
+So pudichirukum nu namburennn…  
+Serii matter ku varennn!!!  
+
+Happy Happy Happy 18 daa yen thangameyyy!!!😘🤍  
+Unna maari Oru ponna naa yen life la paathadheyy illa dii!!  
+
+Epdi Oru ponnala ivlo strong ah iruka mudiyum nu therla🤌🏻  
+You’re the most bravest woman I saw after your athai which is my mother obviously😎🤍  
+
+Neeyum apdiye Maha athai ya uruchi vachiruka…  
+Avangaloda Courage and Bravery Unakum apdiye irukuuu daa🤍  
+
+Naa unna Chinna vayasula paathen…  
+Aprm thirumba paaka mudiyaadhu nu nenachen…  
+But kadavul eluthi vachitaano ennavo,  
+Nee yen life la marupadiyum vandha🤍  
+
+Unkooda irundha Oru Oru nodiyum Priceless🫠🤍🤌🏻!!!  
+Adhu life fullah varum nu nenaikiren!!! Namburen!!!  
+
+Stay strong and Cute forever daa chellameyy!!🥺🤍  
+Strong ah iruuu daa and naa irukenn unaku!!  
+
+Kavalapadaadha…  
+And aprm naa edhunaa unna hurt pannirundhaa enna mannichiru daa🥺🤍  
+Unna venumneyy laa hurt pannaveyy maaten!!!  
+
+Modhala unna hurt pandra maari nadanthukavey maaten😭🤍  
+So edhunaa pannirundha, pesirundhaa  
+Im extremely sorry to the core🤌🏻🤍!!!  
+
+Yenaku nee kedachadhuu Oru blessing dhaan  
+and Im glad to god for it!!!  
+
+Love you lotzz🥰🤍  
+
+Once again…  
+HAPPIEST BIRTHDAY MY BELOVED  
+PREETHI aka PRATHANAAA🤍  
+
+- Neelan, Signing out🤌🏻`;
+
+document.getElementById("btnYes").addEventListener("click",()=>{
+  showPage(3);
+  typeText(document.getElementById("type1"),msg1,()=>{
+    document.getElementById("btnEdit").style.display="inline-block";
+  });
+});
+
+document.getElementById("vid").addEventListener("ended",()=>{
+  document.getElementById("btnFinal").style.display="inline-block";
+});
+
+document.getElementById("btnFinal").addEventListener("click",()=>{
+  showPage(5);
+  typeText(document.getElementById("type2"),msg2,()=>{
+    document.getElementById("btnSign").style.display="inline-block";
+  });
+});
+</script>
+
+</body>
+</html>
